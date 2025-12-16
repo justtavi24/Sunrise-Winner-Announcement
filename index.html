@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siddhartha Sunrise - Sure Shot Offer Giveaway</title>
+    <style>
+        :root {
+    --brand-blue: #1c85c7;
+    --brand-orange: #f79220;
+    --light-gray: #f5f7fa;
+    --text-dark: #1f2933;
+    --text-muted: #6b7280;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+body {
+    display: flex;
+    height: 100vh;
+    background-color: var(--light-gray);
+    overflow: hidden;
+}
+
+/* ================= LEFT SIDEBAR - PRIZES ================= */
+.sidebar {
+    width: 320px;
+    background: #ffffff;
+    border-right: 3px solid var(--brand-orange);
+    padding: 24px 20px;
+    overflow-y: auto;
+    box-shadow: 2px 0 12px rgba(0,0,0,0.08);
+}
+
+.logo-area {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.logo-img {
+    width: 120px;
+    height: auto;
+    margin-bottom: 10px;
+}
+
+.sidebar h2 {
+    font-size: 18px;
+    color: var(--brand-blue);
+    margin-bottom: 14px;
+    text-align: center;
+}
+
+/* Prize list */
+.prize-list {
+    list-style: none;
+}
+
+.prize-item {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    border: 1.5px solid #e5e7eb;
+    background: #fff;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.prize-item:hover {
+    border-color: var(--brand-blue);
+    background: #f0f8ff;
+}
+
+.prize-item.selected {
+    background: var(--brand-blue);
+    color: #fff;
+    border-color: var(--brand-blue);
+}
+
+.prize-item.disabled {
+    background: #f1f1f1;
+    color: #9ca3af;
+    cursor: not-allowed;
+    opacity: 0.75;
+}
+
+.prize-icon {
+    width: 36px;
+    height: 36px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-right: 12px;
+}
+
+/* ================= MAIN CONTENT ================= */
+.main-content {
+    flex: 1;
+    background: linear-gradient(135deg, #eef7fc 0%, #ffffff 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    padding: 20px;
+}
+
+.content-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+}
+
+/* Header Banner */
+.header-banner {
+    width: 100%;
+    max-width: 1200px;
+    height: 200px;
+    margin-bottom: 30px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.header-banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Display box */
+.display-box {
+    width: 200%;
+    max-width: 3200px;
+    height: 280px;
+    background: #ffffff;
+    border-radius: 8px;
+    border: 3px solid var(--brand-blue);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 34px;
+    padding: 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+
+
+.display-name {
+    font-size: 52px;
+    font-weight: 700;
+    color: var(--text-dark);
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.display-location {
+    font-size: 28px;
+    color: var(--text-muted);
+    margin-top: 12px;
+    position: relative;
+    z-index: 2;
+}
+
+/* Draw button */
+.draw-btn {
+    background: var(--brand-orange);
+    color: #fff;
+    font-size: 20px;
+    font-weight: 700;
+    padding: 14px 52px;
+    border-radius: 40px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(247,146,32,0.45);
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+}
+
+.draw-btn:hover {
+    transform: translateY(-2px);
+    background: #e5841a;
+}
+
+.draw-btn:disabled {
+    background: #d1d5db;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+.status-msg {
+    margin-top: 14px;
+    margin-bottom: 20px;
+    font-size: 15px;
+    color: var(--text-muted);
+    min-height: 20px;
+}
+
+/* Bottom Banner */
+.bottom-banner {
+    width: 100%;
+    max-width: 1200px;
+    height: 180px;
+    margin-top: auto;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.bottom-banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ================= RIGHT SIDEBAR - WINNERS ================= */
+.winners-sidebar {
+    width: 300px;
+    background: #ffffff;
+    border-left: 3px solid var(--brand-orange);
+    padding: 20px;
+    overflow-y: auto;
+    box-shadow: -2px 0 12px rgba(0,0,0,0.08);
+}
+
+.winners-sidebar h2 {
+    font-size: 18px;
+    color: var(--brand-blue);
+    margin-bottom: 16px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    background: white;
+    padding-bottom: 10px;
+    z-index: 10;
+}
+
+.winner-card {
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    border: 2px solid var(--brand-blue);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    transition: transform 0.2s ease;
+}
+
+.winner-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+.winner-card-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.winner-prize-icon {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-right: 10px;
+    border: 1px solid var(--brand-orange);
+}
+
+.winner-info h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--brand-blue);
+    margin-bottom: 2px;
+}
+
+.winner-info p {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.winner-prize-name {
+    font-size: 11px;
+    color: var(--brand-orange);
+    font-weight: 600;
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px dashed #e5e7eb;
+}
+
+/* ================= MODAL ================= */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.65);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+.modal {
+    background: #fff;
+    padding: 36px;
+    border-radius: 18px;
+    max-width: 520px;
+    width: 92%;
+    text-align: center;
+    border-top: 8px solid var(--brand-orange);
+    animation: popIn 0.4s ease;
+}
+
+@keyframes popIn {
+    from { transform: scale(0.85); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.modal h2 {
+    font-size: 26px;
+    color: var(--brand-orange);
+    margin-bottom: 18px;
+}
+
+.winner-details h3 {
+    font-size: 22px;
+    color: var(--brand-blue);
+}
+
+.winner-details p {
+    font-size: 15px;
+    color: var(--text-muted);
+    margin-bottom: 18px;
+}
+
+.prize-display img {
+    width: 160px;
+    height: 160px;
+    object-fit: contain;
+    margin: 12px 0;
+}
+
+.prize-display h4 {
+    font-size: 18px;
+    color: var(--text-dark);
+}
+
+.close-btn {
+    margin-top: 18px;
+    padding: 10px 30px;
+    font-size: 15px;
+    background: var(--brand-blue);
+    color: #fff;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+}
+
+/* Confetti */
+#confetti-canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 99;
+}
+
+    </style>
+</head>
+<body>
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Left Sidebar - Prizes -->
+    <div class="sidebar">
+        <div class="logo-area">
+            <img src="sunrise_logo.png" alt="Siddhartha Sunrise Logo" class="logo-img" id="brandLogo">
+        </div>
+
+        <h2>Select Prize to Draw</h2>
+        <ul class="prize-list" id="prizeList"></ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Banner: 1200x200px -->
+        <div class="header-banner">
+            <img src="Top banner winner.png" alt="Sunrise Sure Shot Offer Banner" id="topBanner">
+        </div>
+
+        <!-- Center Content -->
+        <div class="content-center">
+            <div class="display-box" id="displayBox">
+                <div class="display-name" id="displayName">Are You Ready?</div>
+                <div class="display-location" id="displayLocation">Select a prize to start</div>
+            </div>
+
+            <button class="draw-btn" id="drawBtn" onclick="startDraw()">Draw Winner</button>
+            <div class="status-msg" id="statusMsg"></div>
+        </div>
+
+        <!-- Bottom Banner: 1200x180px -->
+        <div class="bottom-banner">
+            <img src="Bottom banner winner.png" alt="Product Branding Banner" id="bottomBanner">
+        </div>
+    </div>
+
+    <!-- Right Sidebar - Winners -->
+    <div class="winners-sidebar">
+        <h2>🏆 Winners List</h2>
+        <div id="winnersContainer">
+            <p style="text-align:center; color: var(--text-muted); font-size: 13px;">Winners will appear here</p>
+        </div>
+    </div>
+
+    <!-- Winner Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <h2>🎉 CONGRATULATIONS! 🎉</h2>
+            <div class="winner-details">
+                <h3 id="modalName">Winner Name</h3>
+                <p id="modalLocation">Location</p>
+            </div>
+            <hr style="margin: 20px 0; border:0; border-top:1px solid #eee;">
+            <div class="prize-display">
+                <p>You have won:</p>
+                <img id="modalPrizeImg" src="" alt="Prize">
+                <h4 id="modalPrizeName">Prize Name</h4>
+            </div>
+            <button class="close-btn" onclick="closeModal()">Close & Next Draw</button>
+        </div>
+    </div>
+
+    <script>
+        // --- DATA SETUP ---
+        // 1. Participant List
+        let participants = [
+            { name: "Anjali Sharma", loc: "Kathmandu" }, { name: "Bishal Gurung", loc: "Pokhara" },
+            { name: "Chandrika Karki", loc: "Butwal" }, { name: "Devraj Thapa", loc: "Biratnagar" },
+            { name: "Esha Rai", loc: "Dharan" }, { name: "Firoz Limbu", loc: "Janakpur" },
+            { name: "Ganga Magar", loc: "Bharatpur" }, { name: "Hari Subedi", loc: "Lalitpur" },
+            { name: "Indira Shrestha", loc: "Bhaktapur" }, { name: "Jeevan Bhandari", loc: "Birgunj" },
+            { name: "Kamala Tamang", loc: "Kathmandu" }, { name: "Lalit Yadav", loc: "Rajbiraj" },
+            { name: "Manisha Gautam", loc: "Hetauda" }, { name: "Nabin Poudel", loc: "Narayanghat" },
+            { name: "Ojaswi Khadka", loc: "Kathmandu" }, { name: "Prakash Giri", loc: "Palpa" },
+            { name: "Queen Pun", loc: "Pokhara" }, { name: "Ramesh Chaudhary", loc: "Kapilvastu" },
+            { name: "Sabina Oli", loc: "Dhangadhi" }, { name: "Tika Basnet", loc: "Bhaktapur" },
+            { name: "Utsav Bhattarai", loc: "Kathmandu" }, { name: "Vimala Raut", loc: "Lalitpur" },
+            { name: "Wangel Sherpa", loc: "Syangja" }, { name: "Xetra Lama", loc: "Patan" },
+            { name: "Yashoda Devkota", loc: "Pokhara" }, { name: "Zeenat Shah", loc: "Kathmandu" },
+            { name: "Arjun Lamsal", loc: "Hetauda" }, { name: "Binita Singh", loc: "Birgunj" },
+            { name: "Chiranjibi Dahal", loc: "Ilam" }, { name: "Dipti Adhikari", loc: "Tansen" },
+            { name: "Ekraj KC", loc: "Nepalgunj" }, { name: "Falguni Rana", loc: "Jhapa" },
+            { name: "Gopal Sapkota", loc: "Dhulikhel" }, { name: "Hemanta Jha", loc: "Janakpur" },
+            { name: "Ishwori Magar", loc: "Kathmandu" }, { name: "Jhalak Bhujel", loc: "Pokhara" },
+            { name: "Karuna Paudel", loc: "Chitwan" }, { name: "Laxman Ojha", loc: "Ghorahi" },
+            { name: "Maya Chettri", loc: "Butwal" }, { name: "Niraj Shrestha", loc: "Kathmandu" },
+            { name: "Parbati Chaudhari", loc: "Itahari" }, { name: "Rupesh Sunuwar", loc: "Solukhumbu" },
+            { name: "Sarita Yadav", loc: "Sarlahi" }, { name: "Tek Bahadur Bista", loc: "Surkhet" },
+            { name: "Usha Duwadi", loc: "Banepa" }, { name: "Vikas Lamichhane", loc: "Pokhara" },
+            { name: "Wanda Thakuri", loc: "Damauli" }, { name: "Yunesh Basnet", loc: "Bhaktapur" },
+            { name: "Zara Gurung", loc: "Kathmandu" }, { name: "Roshan Shah", loc: "Lalitpur" }
+        ];
+
+        // 2. Prize List
+        const prizes = [
+            { id: 1, name: "Ultima Fusion 360", img: "122231020420253R5pPh.webp", won: false },
+            { id: 2, name: "Ultima Boost 20K Mini", img: "22524008122025mjhTlQ.webp", won: false },
+            { id: 3, name: "Ultima Dynamite", img: "fadas.webp", won: false },
+            { id: 4, name: "Ultima Watch Flex", img: "Ultima-Watch-Flex-1.jpg", won: false },
+            { id: 5, name: "BALTRA Electric Heater", img: "7bad010878c51c3795145d26ae181a9f.jpg", won: false },
+            { id: 6, name: "BALTRA Cordless Kettle", img: "superfast.jpg", won: false },
+            { id: 7, name: "BALTRA Water Dispenser", img: "92c1999984e13f0cf959edf5d46b7487.jpg", won: false },
+            { id: 8, name: "BALTRA Electric Geyser", img: "1150ae721497047958bb15a5bbdbeefc.jpg_720x720q80.jpg", won: false },
+            { id: 9, name: "BALTRA Vacuum Flask", img: "04f89edab5e5d019234b151ddd4e329c.jpg", won: false },
+            { id: 10, name: "BALTRA Mixer Grinder", img: "81d6995dbea8e1f8ef65d6a457f5b4d3.jpg", won: false }
+        ];
+
+        let selectedPrizeId = null;
+        let isSpinning = false;
+        let spinInterval;
+        let winnersArray = []; // Track all winners
+
+        // --- DOM ELEMENTS ---
+        const prizeListEl = document.getElementById('prizeList');
+        const displayNameEl = document.getElementById('displayName');
+        const displayLocEl = document.getElementById('displayLocation');
+        const drawBtnEl = document.getElementById('drawBtn');
+        const statusMsgEl = document.getElementById('statusMsg');
+        const modalOverlay = document.getElementById('modalOverlay');
+        const displayBox = document.getElementById('displayBox');
+        const winnersContainer = document.getElementById('winnersContainer');
+
+        // --- INITIALIZATION ---
+        function renderPrizes() {
+            prizeListEl.innerHTML = '';
+            prizes.forEach(prize => {
+                const li = document.createElement('li');
+                li.className = `prize-item ${prize.won ? 'disabled' : ''} ${selectedPrizeId === prize.id ? 'selected' : ''}`;
+                li.onclick = () => selectPrize(prize.id);
+                
+                li.innerHTML = `
+                    <img src="${prize.img}" class="prize-icon" alt="icon">
+                    <span style="font-weight:600;">${prize.name}</span>
+                    ${prize.won ? '<span style="margin-left:auto; font-size:0.8rem;">(WON)</span>' : ''}
+                `;
+                prizeListEl.appendChild(li);
+            });
+        }
+
+        function selectPrize(id) {
+            if (isSpinning) return;
+            const prize = prizes.find(p => p.id === id);
+            if (prize.won) return;
+
+            selectedPrizeId = id;
+            renderPrizes();
+            displayNameEl.innerText = "Ready to Draw";
+            displayLocEl.innerText = `${prize.name}`;
+            statusMsgEl.innerText = "Click 'Draw Winner' to start.";
+            drawBtnEl.disabled = false;
+        }
+
+        renderPrizes();
+
+        // --- GAME LOGIC ---
+        function startDraw() {
+            if (!selectedPrizeId) {
+                alert("Please select a prize from the left sidebar first!");
+                return;
+            }
+            if (participants.length === 0) {
+                alert("All participants have been drawn!");
+                return;
+            }
+
+            isSpinning = true;
+            drawBtnEl.disabled = true;
+            drawBtnEl.innerText = "Drawing...";
+            statusMsgEl.innerText = "Selecting random winner...";
+
+            // Animation Logic
+            const totalDuration = 3500; // 3.5 seconds spin
+            
+            spinInterval = setInterval(() => {
+                const randomIndex = Math.floor(Math.random() * participants.length);
+                displayNameEl.innerText = participants[randomIndex].name;
+                displayLocEl.innerText = participants[randomIndex].loc;
+            }, 50); // Change name every 50ms
+
+            setTimeout(() => {
+                stopDraw();
+            }, totalDuration);
+        }
+
+        function stopDraw() {
+            clearInterval(spinInterval);
+            
+            // Actually pick the winner
+            const winnerIndex = Math.floor(Math.random() * participants.length);
+            const winner = participants[winnerIndex];
+            
+            // Update Display
+            displayNameEl.innerText = winner.name;
+            displayLocEl.innerText = winner.loc;
+            
+            // Get Prize Details
+            const prize = prizes.find(p => p.id === selectedPrizeId);
+            
+            // Add to winners array
+            winnersArray.push({
+                name: winner.name,
+                location: winner.loc,
+                prize: prize.name,
+                prizeImg: prize.img
+            });
+            
+            // Remove winner from participant list so they can't win again
+            participants.splice(winnerIndex, 1);
+            
+            // Mark prize as won
+            prize.won = true;
+            
+            // Reset UI State
+            isSpinning = false;
+            selectedPrizeId = null;
+            drawBtnEl.innerText = "Draw Winner";
+            statusMsgEl.innerText = `${winner.name} wins the ${prize.name}!`;
+            
+            renderPrizes();
+            updateWinnersList();
+            
+            // Trigger Celebration
+            setTimeout(() => {
+                showModal(winner, prize);
+                fireConfetti();
+            }, 500);
+        }
+
+        // --- MODAL & CONFETTI ---
+        function showModal(winner, prize) {
+            document.getElementById('modalName').innerText = winner.name;
+            document.getElementById('modalLocation').innerText = winner.loc;
+            document.getElementById('modalPrizeName').innerText = prize.name;
+            document.getElementById('modalPrizeImg').src = prize.img;
+            modalOverlay.style.display = 'flex';
+        }
+
+        function closeModal() {
+            modalOverlay.style.display = 'none';
+            displayNameEl.innerText = "Next Round";
+            displayLocEl.innerText = "Select next prize";
+            statusMsgEl.innerText = "";
+        }
+
+        // Update Winners List in Right Sidebar
+        function updateWinnersList() {
+            if (winnersArray.length === 0) {
+                winnersContainer.innerHTML = '<p style="text-align:center; color: var(--text-muted); font-size: 13px;">Winners will appear here</p>';
+                return;
+            }
+            
+            winnersContainer.innerHTML = '';
+            winnersArray.forEach((winner, index) => {
+                const card = document.createElement('div');
+                card.className = 'winner-card';
+                card.innerHTML = `
+                    <div class="winner-card-header">
+                        <img src="${winner.prizeImg}" class="winner-prize-icon" alt="Prize">
+                        <div class="winner-info">
+                            <h4>${winner.name}</h4>
+                            <p>${winner.location}</p>
+                        </div>
+                    </div>
+                    <div class="winner-prize-name">🎁 ${winner.prize}</div>
+                `;
+                winnersContainer.appendChild(card);
+            });
+        }
+
+        // Confetti Animation
+        const canvas = document.getElementById("confetti-canvas");
+        const ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let confetti = [];
+        const colors = ['#f79220', '#1c85c7', '#FFD700', '#FF0000', '#00FF00'];
+
+        function fireConfetti() {
+            confetti = [];
+            for (let i = 0; i < 300; i++) {
+                confetti.push({
+                    x: window.innerWidth / 2,
+                    y: window.innerHeight / 2,
+                    w: Math.random() * 10 + 5,
+                    h: Math.random() * 10 + 5,
+                    dx: (Math.random() - 0.5) * 20,
+                    dy: (Math.random() - 0.5) * 20,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    life: 200
+                });
+            }
+            requestAnimationFrame(updateConfetti);
+        }
+
+        function updateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            let active = false;
+            
+            confetti.forEach((p) => {
+                if (p.life > 0) {
+                    active = true;
+                    p.x += p.dx;
+                    p.y += p.dy;
+                    p.dy += 0.3; // Gravity
+                    p.life--;
+                    
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(p.x, p.y, p.w, p.h);
+                }
+            });
+
+            if (active) {
+                requestAnimationFrame(updateConfetti);
+            } else {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+        }
+
+        // Handle resize
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+    </script>
+</body>
+</html>
